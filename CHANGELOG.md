@@ -2,12 +2,23 @@
 
 ## Unreleased
 
+## 2.0.6 — 2026-12-02
+
+- **fix · 商店展示名：** Lite `displayName` 改为「会勇禾口王 · Typora 主题工程（免费版）」（SkillHub / ClawHub / `_meta.json` / OpenCoder 包一致）。
+- **assets · 图标：** 按终端仓同款规范补齐 `docs/images/icon-typora-{64,128,256,512}.png` 与 `apple-touch-icon.png`；落地页接 PNG favicon / apple-touch。
+- **pack · SkillPay：** 专业版 zip / `skillpay.md` 升至 **2.0.6**，与免费渠道同号（商品名仍为「会勇禾口王 · Typora 主题工程」）。
+
+
+## 2.0.5 — 2026-12-02
+
 - **fix · Lite 泄漏门禁：** `pack-skill-zip` / `.gitignore` / CI 拦截误落入公开树的 `craft_paid.py`、`palettes.paid.json`、`LICENSE-PRO.txt`；忽略非 Inter 目录的 `.woff2`。
 - **fix · 安装：** `install.sh` / `install-windows.ps1` 仅凭付费 CSS 即可 auto 装齐（SkillPay 解压树无 `edition/` 也能装）；字体安装只计二进制，Lite 渠道包无 Inter 时明确警告。
 - **feat · Windows unlock：** 新增 `unlock-windows.ps1`，官网 `#unlock` 与 UPGRADE 补齐 Windows 路径。
 - **fix · 构建断言：** 加宽 48rem 硬顶检测；新增嵌套 `:has()` 检测。
-- **docs：** `RELEASE.md` 渠道路径改为 `dist/clawhub|skillpay/`；修 `#compare-shots` 死锚、live 页表格旧文案、SKILL 双态构建说明。
-- **chore · 对齐组织标准（2026-12-02）：** `pack.sh` 生成当版 `dist/skillpay/skillpay.md`；`sync_dist_materials.py` 做渠道轴单包清理与 `dist/README.md` 索引；STRUCTURE / RELEASE / AGENTS 标明 OpenCoder/按次本期不做与 delivery-quality 未覆盖项。
+- **docs：** `RELEASE.md` 渠道路径改为 `dist/clawhub|skillhub|opencoder|skillpay/`；修 `#compare-shots` 死锚、live 页表格旧文案、SKILL 双态构建说明。
+- **chore · 对齐组织标准（2026-12-02）：** `pack.sh` 生成当版 `dist/skillpay/skillpay.md`；`sync_dist_materials.py` 做渠道轴单包清理、`skillhub` 镜像与 `dist/README.md` 索引。
+- **feat · 免费渠道补齐：** 新增 `pack-opencoder-zip.py` 产出 OpenCoder 净化 Lite（同号变体）+ self-test / 16:9 media；`dist/skillhub/` 镜像社区免费 Lite（与 clawhub 同哈希）+ `skillhub.md`；按次仍不做。
+
 
 ## 2.0.4 — 2026-11-24
 

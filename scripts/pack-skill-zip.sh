@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # ============================================================
-# pack-skill-zip.sh — ClawHub / 平台用 Lite 瘦身包
+# pack-skill-zip.sh — ClawHub / SkillHub 社区用 Lite 瘦身包
 #
 #   ./scripts/pack-skill-zip.sh
 #   ./scripts/pack-skill-zip.sh /path/to/out.zip
 #
 # 与根目录 .clawhubignore 对账；产物：
 #   dist/clawhub/hekouwang-typora-theme-lite-skill-<version>.zip
+#   dist/skillhub/ 同名 zip（同哈希镜像）+ skillhub.md
 # ============================================================
 set -euo pipefail
 
@@ -82,7 +83,7 @@ find "$DEST" \( -name '*.woff2' -o -name '*.woff' -o -name '*.otf' -o -name '*.t
 
 # 维护者工具不进 ClawHub / SkillHub 包
 for p in scripts/pack.sh scripts/pack-skill-zip.sh scripts/bump_version.py \
-  scripts/sync_dist_materials.py \
+  scripts/sync_dist_materials.py scripts/pack-opencoder-zip.py \
   scripts/unlock.sh scripts/unlock-windows.ps1 \
   scripts/shoot_previews.sh scripts/shoot_formats.sh \
   scripts/sync_preview.py; do
@@ -187,6 +188,6 @@ ok "验包通过 → $OUT"
 python3 "$ROOT/scripts/sync_dist_materials.py" \
   --version "$VER" \
   --clawhub-zip "$OUT"
-ok "已同步 dist/README.md（ClawHub 单包清理）"
+ok "已同步 dist/clawhub + dist/skillhub（镜像）与 README 索引"
 
 printf "  大小：%s\n" "$(du -h "$OUT" | cut -f1 | tr -d ' ')"

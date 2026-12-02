@@ -6,7 +6,7 @@
 > 最终产物与公开交付：`~/.user-agents/standards/huiyonghkw/skills/skill-delivery-quality.md`  
 > 本文件只写本仓特例与成熟度档位。渠道 × 版本见 [`RELEASE.md`](RELEASE.md)。  
 > 公开面策略：**A. Lite 引流**（monetize 第 2.1 节）。版本同号：根 `VERSION` ↔ `edition/VERSION` ↔ `SKILL.md` / `_meta.json` / `edition/meta.paid.json`（`bump_version.py --check`）。  
-> 更新：2026-12-02（对齐 structure / monetize / delivery-quality 当日增补：渠道轴单包、`skillpay.md`、OpenCoder 可选未启用）
+> 更新：2026-12-02（渠道轴四目录齐：clawhub / skillhub / opencoder / skillpay；社区 skillhub 同哈希镜像）
 
 ---
 
@@ -14,11 +14,11 @@
 
 | 档 | 本仓状态 |
 |---|---|
-| **现况** | **L3** + 付费化：**SkillPay 商品已过审上架**；主仓 = Lite；Pro ∈ `edition/`；白名单 Pro 包；Lite ClawHub/SkillHub；bump；**渠道轴** `dist/<channel>/`（单包 + 当版材料）；日常 `git push origin`；Pages = `docs/` |
+| **现况** | **L3** + 付费化：**SkillPay 商品已过审上架**；主仓 = Lite；Pro ∈ `edition/`；白名单 Pro 包；免费渠道 ClawHub + SkillHub 社区 + OpenCoder；bump；**渠道轴** `dist/<channel>/`（单包 + 当版材料）；日常 `git push origin`；Pages = `docs/` |
 | **商品深链** | `scripts/links.sh` → `HKW_URL_SKILLPAY`（P0806000213890180） |
 | **E1 留证** | 商品门已过；订单/安装留证随对话回执返回（playbook；不落盘） |
-| **OpenCoder** | **本期不做**（可选渠道；不建 `dist/opencoder/`，不为对齐而复制 terminal/writer 净化链） |
-| **按次** | **本期不做**（C1；保留 `services/README.md` 占位） |
+| **OpenCoder** | **已接入**：`pack-opencoder-zip.py` 自 ClawHub zip 生成净化 Lite（同号变体，不新增产品线） |
+| **SkillHub** | **社区免费版**与 ClawHub 共用 Lite zip；**按次不做**（C1） |
 
 ---
 
@@ -39,7 +39,7 @@
 hekouwang-typora-theme-skill/   # 本机开发家；origin = 公开 Lite
 ├── SKILL.md · _meta.json       Lite（name: *-lite-skill）
 ├── scripts/ · references/ · theme/ · demo/
-├── docs/                       GitHub Pages（含付费档预览图，引流用，非 Pro 源码）
+├── docs/                       GitHub Pages（含付费档预览图；品牌标 `images/icon-typora.svg` + PNG 档）
 ├── listing-skillpay.md         货架文案真源（入库；不进安装包）
 ├── materials/                  本机运营物料（本仓特例：gitignore，不入库）
 ├── RELEASE.md · STRUCTURE.md · AGENTS.md · .clawhubignore
@@ -49,8 +49,10 @@ hekouwang-typora-theme-skill/   # 本机开发家；origin = 公开 Lite
 ├── services/README.md          本期无按次服务（C1）
 └── dist/                       不版控；渠道轴（见下）
     ├── README.md               渠道索引（打包脚本生成）
-    ├── skillpay/               Pro zip + skillpay.md
-    └── clawhub/                Lite zip（ClawHub / SkillHub 社区同包）
+    ├── clawhub/                Lite zip（ClawHub）
+    ├── skillhub/               社区免费版同哈希镜像 + skillhub.md（本仓无按次）
+    ├── opencoder/              净化 Lite + opencoder.md / self-test / media
+    └── skillpay/               Pro zip + skillpay.md
 ```
 
 ```text
@@ -59,6 +61,8 @@ hekouwang-typora-theme-skill/   # 本机开发家；origin = 公开 Lite
 ```
 
 本仓按组织标准第 8.2 节采用默认**渠道轴**：产物写在根 `dist/<channel>/`；每个「渠道 × 产品 × 版本线」只保留一个最新 ZIP 与当版填写材料，新包验收后删除同目录旧 ZIP。版本真源仍是 `edition/VERSION`，不由目录名承载。整个 `dist/` 不进 git、不放进 `edition/`。
+
+**本仓特例（相对标准默认「`skillhub/` = 按次」）：** 拍板 C1 不做按次，但 SkillHub **社区**仍发免费 Lite。因此 `dist/skillhub/` 放社区免费版渠道副本（与 `clawhub/` 同哈希），附 `skillhub.md`；不得在此混放 Pro、OpenCoder 或虚构按次包。
 
 **不再使用 `public/` worktree。**  
 **不另开本机旁路目录 `hekouwang-typora-theme-lite-skill/`。**  
@@ -84,8 +88,9 @@ hekouwang-typora-theme-skill/   # 本机开发家；origin = 公开 Lite
 | `python3 scripts/bump_version.py --check` | 双产物同号门 |
 | `python3 scripts/build.py --tier free\|paid` | 构建 CSS |
 | `./scripts/pack.sh` | Pro → `dist/skillpay/…-paid.zip` + 生成 `skillpay.md`；刷新 `dist/README.md` |
-| `./scripts/pack-skill-zip.sh` | Lite → `dist/clawhub/…-lite-skill-….zip`（剔 SkillHub 拒收项）；刷新索引 |
-| `python3 scripts/sync_dist_materials.py` | 单包清理 / 写 skillpay.md / 写渠道索引（由上述 pack 调用） |
+| `./scripts/pack-skill-zip.sh` | Lite → `dist/clawhub/`，并镜像 `dist/skillhub/` + `skillhub.md` |
+| `python3 scripts/pack-opencoder-zip.py --force` | OpenCoder 净化 Lite（依赖 ClawHub zip；不改主仓源码） |
+| `python3 scripts/sync_dist_materials.py` | 单包清理 / skillpay.md / skillhub 镜像 / 渠道索引（由 pack 调用） |
 | `./scripts/unlock.sh <zip>` / `.\scripts\unlock-windows.ps1 <zip>` | 装付费包；macOS unlock 在开发树可同步回 `edition/` |
 
 对外 URL 真源：`scripts/links.sh`（必须指向 `*-lite-skill` Pages）。
@@ -96,7 +101,7 @@ hekouwang-typora-theme-skill/   # 本机开发家；origin = 公开 Lite
 
 | 验收轴 | 本仓原生路径 |
 |---|---|
-| 版本与构建 | `bump_version.py --check`、`build.py --tier free\|paid`、`pack.sh`、`pack-skill-zip.sh` |
+| 版本与构建 | `bump_version.py --check`、`build.py --tier free\|paid`、`pack.sh`、`pack-skill-zip.sh`、`pack-opencoder-zip.py` |
 | 视觉与安装 | `verify_layout.py --all`、真机截图、macOS / Windows 安装与重启验证 |
 | 公开交付 | `docs/`、公开 `origin/main`、ClawHub / SkillHub latest 与文件清单回读 |
 | SkillPay 文案 | `listing-skillpay.md` → 当版 `dist/skillpay/skillpay.md` 逐字一致；上传 ZIP 后从该文件重贴 |
@@ -115,4 +120,5 @@ hekouwang-typora-theme-skill/   # 本机开发家；origin = 公开 Lite
 - 把 Pro 源 / 付费 CSS 提交进 `origin`（公开 Lite）  
 - Lite 包内出现无扩展名 `LICENSE`/`VERSION`、`docs/fonts/` 字体二进制（SkillHub 400）  
 - 在 `dist/` 堆积历史 ZIP，或用 `archive/` / 版本目录规避单包清理  
-- 把 OpenCoder / 按次写成已启用而未交付  
+- 把 SkillHub **按次**写成已启用；或把 OpenCoder **审核中/候选**写成已上架  
+

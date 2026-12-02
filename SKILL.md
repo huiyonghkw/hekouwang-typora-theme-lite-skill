@@ -1,11 +1,11 @@
 ---
 name: hekouwang-typora-theme-lite-skill
 slug: hekouwang-typora-theme-lite-skill
-displayName: Typora 主题工程 · Lite（hekouwang）
+displayName: 会勇禾口王 · Typora 主题工程（免费版）
 summary: Typora theme engineering / CJK long-form markdown — tokens.json CSS build, color sampling, contrast/layout audits, font probe. Free V2 light+dark.
 license: MIT
 homepage: https://github.com/huiyonghkw/hekouwang-typora-theme-lite-skill
-version: 2.0.4
+version: 2.0.6
 description: "当需要改 Typora 主题配色/字号/行高、用 tokens 生成 CSS、采样真实色值、排查主题不生效或发布主题库时使用"
 allowed-tools: Bash, Read, Write, Edit, Glob, Grep
 ---
