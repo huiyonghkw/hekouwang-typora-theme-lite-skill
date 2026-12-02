@@ -34,7 +34,7 @@ LITE_SCRIPTS=(
   sample_colors.py
   verify_layout.py verify_export_pdf.py verify_render.py
   install.sh install-windows.ps1
-  links.sh unlock.sh
+  links.sh unlock.sh unlock-windows.ps1
 )
 
 if [ -f "$EDITION/VERSION" ]; then
@@ -122,16 +122,24 @@ text = text.replace(
 )
 text = text.replace(
     "- **付费六套**（V1/V2 Pro/V3–V6）：专业版 zip / 私有仓；`./scripts/unlock.sh 包.zip`。付费 V2 Pro ≠ 免费 V2。",
-    "- **付费六套**：已在本包；`./unlock.sh` 或公开仓 `./scripts/unlock.sh 本zip`。付费 V2 Pro ≠ 免费 V2。",
+    "- **付费六套**：已在本包；macOS `./unlock.sh` / Windows `.\\unlock-windows.ps1`（或公开仓对应脚本）。付费 V2 Pro ≠ 免费 V2。",
 )
 text = text.replace(
-    "python3 scripts/build.py                    # → 同 free（本仓无 edition）",
+    "  - 改**配色 / 纸感 / 圆角 / 语法色** → `scripts/palettes.json`",
+    "  - 改**免费配色** → `scripts/palettes.json`；**付费配色 / 工艺** → `scripts/palettes.paid.json` / `craft_paid.py`",
+)
+text = text.replace(
+    "python3 scripts/build.py                    # → 默认 all（无付费色板时降为 free）",
     "python3 scripts/build.py --tier paid         # → 付费 12 CSS（本包已含 craft）",
 )
 text = text.replace(
-    "> **从 ClawHub / SkillHub 安装的**：平台包可能不含完整 `scripts/` 工作区。\n"
-    "> 先 `git clone https://github.com/huiyonghkw/hekouwang-typora-theme-lite-skill.git`，下文命令均在仓库根执行。",
-    "> **本 SkillPay 包**：解压后在包根执行；装 Typora 主题用 `./unlock.sh`。"
+    "./scripts/install.sh                        # 装进 Typora（检测到付费 CSS 时顺带 V1–V6；--free-only / --paid）",
+    "./unlock.sh 或 ./scripts/install.sh          # 装付费+免费；Windows 用 unlock-windows.ps1 / install-windows.ps1",
+)
+text = text.replace(
+    "> **从 ClawHub / SkillHub 安装的**：平台包会剔除 Inter 字体二进制（SkillHub 拒收）；完整主题请 `git clone`。\n"
+    "> 下文命令均在仓库根执行。",
+    "> **本 SkillPay 包**：解压后在包根执行；macOS `./unlock.sh`，Windows `.\\unlock-windows.ps1`。"
     " 需要完整公开工作区时可再 clone lite 仓。",
 )
 text = text.replace(
@@ -152,8 +160,12 @@ text = text.replace(
     "",
 )
 text = text.replace(
-    "scripts/unlock.sh        买家装付费 zip；开发树同步回 edition/",
-    "scripts/unlock.sh / ./unlock.sh   装付费 CSS 进 Typora",
+    "scripts/unlock.sh        买家装付费 zip（macOS）；开发树同步回 edition/",
+    "scripts/unlock.sh / ./unlock.sh   装付费 CSS 进 Typora（macOS）",
+)
+text = text.replace(
+    "scripts/install.sh       装进 Typora（检测到付费 CSS 时顺带 V1–V6）",
+    "scripts/install.sh / unlock-windows.ps1   装进 Typora（Win 付费包优先 unlock-windows）",
 )
 text = text.replace(
     "docs/                    GitHub Pages\n"
@@ -198,6 +210,7 @@ assets included here. The MIT grant for free parts remains unchanged.
 EOF
 cp "$EDITION/VERSION" "$DEST/VERSION"
 cp "$SCRIPT_DIR/unlock.sh" "$DEST/unlock.sh"
+cp "$SCRIPT_DIR/unlock-windows.ps1" "$DEST/unlock-windows.ps1"
 chmod +x "$DEST/unlock.sh"
 
 # references
@@ -235,18 +248,19 @@ hekouwang Typora 主题工程 · 专业版 Skill
 
 本包是支付宝 SkillPay 交付的专业版 Skill（hekouwang-typora-theme-skill）：
 - Agent：读 SKILL.md；付费色板在 scripts/palettes.paid.json
-- Typora：跑 ./unlock.sh 安装 V1 / V2 Pro / V3–V6（各含 Dark，共 12 CSS）
+- Typora：macOS ./unlock.sh；Windows .\\unlock-windows.ps1（各含 Dark，共 12 CSS）
 
 Typora 安装
 ----------
 图文：$HKW_URL_SITE#unlock
 
   ./unlock.sh
+  # Windows：.\\unlock-windows.ps1
   # 或在已 clone 的公开仓：./scripts/unlock.sh /path/to/本zip
 
-然后 Cmd+Q 完全退出 Typora，主题菜单选 Hekouwang V1 / V2 Pro / V3–V6。
+然后完全退出 Typora 再开，主题菜单选 Hekouwang V1 / V2 Pro / V3–V6。
 
-免费 V2 也可：./scripts/install.sh（本包已含 hekouwang.css / Dark）。
+免费 V2 也可：./scripts/install.sh 或 .\\scripts\\install-windows.ps1（本包已含 hekouwang.css / Dark；检测到付费 CSS 会一并安装）。
 
 授权：LICENSE-PRO.txt（个人使用，禁止二次分发）
 免费主题与脚本条款见 LICENSE（MIT）
@@ -272,10 +286,12 @@ need = [
     f"{top}/LICENSE-PRO.txt",
     f"{top}/VERSION",
     f"{top}/unlock.sh",
+    f"{top}/unlock-windows.ps1",
     f"{top}/README.txt",
     f"{top}/scripts/palettes.paid.json",
     f"{top}/scripts/craft_paid.py",
     f"{top}/scripts/build.py",
+    f"{top}/scripts/unlock-windows.ps1",
     f"{top}/references/tokens.md",
 ]
 need += [f"{top}/theme/{n}" for n in sys.argv[3:]]

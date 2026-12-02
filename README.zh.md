@@ -5,7 +5,7 @@
 
 **体验站：** [huiyonghkw.github.io/hekouwang-typora-theme-lite-skill](https://huiyonghkw.github.io/hekouwang-typora-theme-lite-skill/)
 
-[2.0.2 升级说明](UPGRADE.md) · [English](README.en.md)
+[升级说明](UPGRADE.md) · [English](README.en.md)
 
 给「一天要盯着 Markdown 好几个小时」的人用的 Typora 主题——按**中文长文**来排，不是按聊天气泡来排。
 
@@ -20,7 +20,7 @@
 
 **怎么买：** [支付宝 SkillPay · ¥9.9 买断](https://skillpay.alipay.com/shelf/product?productId=P0806000213890180&merchantCode=huiyonghkw)（商品名「会勇禾口王 · Typora 主题工程」）。说明与装包见体验站 [购买区](https://huiyonghkw.github.io/hekouwang-typora-theme-lite-skill/#buy) / [unlock](https://huiyonghkw.github.io/hekouwang-typora-theme-lite-skill/#unlock)。售后邮件 `huiyonghkw@gmail.com`。
 
-免费色板在 `scripts/palettes.json`；付费色板不进公开仓。阅读指标在 `scripts/tokens.json`。公开仓重建：`python3 scripts/build.py`（默认只出免费档）。
+免费色板在 `scripts/palettes.json`；付费色板不进公开仓。阅读指标在 `scripts/tokens.json`。公开仓重建：`python3 scripts/build.py --tier free`；完整开发树默认 `python3 scripts/build.py`（有 edition 时含付费）。
 
 ## 快速验收
 
@@ -54,7 +54,7 @@ python3 scripts/verify_render.py --css theme/hekouwang.css --fonts "Hekouwang Sa
 
 六套已同步 **2.0.1 视觉升级**：色相保留，题头、引用、代码和表格按各套重做；下面截图即 2.0.1 真机效果。
 
-以下全部是 **2.0.1 最新 CSS 在 macOS Typora 中的真机截图**；点击图片可查看原图。[体验站可并排对比](https://huiyonghkw.github.io/hekouwang-typora-theme-lite-skill/#compare-shots)。
+以下全部是 **2.0.1 最新 CSS 在 macOS Typora 中的真机截图**；点击图片可查看原图。[体验站可并排对比](https://huiyonghkw.github.io/hekouwang-typora-theme-lite-skill/#preview)。
 
 | 付费主题 | 浅色 | 深色 |
 |---|---|---|
@@ -181,7 +181,7 @@ cd hekouwang-typora-theme-lite-skill
 收到 zip 后：
 
 ```bash
-./scripts/unlock.sh ~/Downloads/hekouwang-typora-theme-skill-2.0.3-paid.zip
+./scripts/unlock.sh ~/Downloads/hekouwang-typora-theme-skill-2.0.4-paid.zip
 # 或解压后在包内：./unlock.sh
 ```
 
@@ -192,7 +192,7 @@ cd hekouwang-typora-theme-lite-skill
 别改 CSS，它是生成物。改 `scripts/tokens.json` 后：
 
 ```bash
-python3 scripts/build.py          # 公开仓默认只出免费档
+python3 scripts/build.py --tier free   # 公开仓/CI；完整树可省略 --tier
 # → theme/hekouwang.css
 # → theme/hekouwang-dark.css
 ./scripts/install.sh

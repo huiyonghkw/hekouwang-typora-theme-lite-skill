@@ -87,7 +87,7 @@ cd hekouwang-typora-theme-lite-skill
 | **V5 · HUD** | 紫晶外壳、青色信号 |
 | **V6 · 焰彩** | 李紫、珊瑚橙与粉 |
 
-真机预览（点图可放大；也可在[体验站对比](https://huiyonghkw.github.io/hekouwang-typora-theme-lite-skill/#compare-shots)）：
+真机预览（点图可放大；也可在[体验站对比](https://huiyonghkw.github.io/hekouwang-typora-theme-lite-skill/#preview)）：
 
 ### V1 · 石墨青绿
 

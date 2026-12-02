@@ -65,11 +65,13 @@ done
 rm -f "$DEST/docs/site.css" "$DEST/docs/site.js"
 rm -rf "$DEST/docs/archive"
 
-# 付费 CSS 不得进 Lite 包（本机可能已构建）
+# 付费 CSS / Pro 源不得进 Lite 包（本机可能已构建或误拷到 scripts/）
 rm -f "$DEST"/theme/hekouwang-v{1,3,4,5,6}.css \
   "$DEST"/theme/hekouwang-v{1,3,4,5,6}-dark.css \
   "$DEST"/theme/hekouwang-v2-pro.css \
   "$DEST"/theme/hekouwang-v2-pro-dark.css
+rm -f "$DEST/scripts/craft_paid.py" "$DEST/scripts/palettes.paid.json" \
+  "$DEST/LICENSE-PRO.txt" "$DEST/LICENSE-PRO.md"
 rm -rf "$DEST/theme/hekouwang/fonts-local"
 
 # SkillHub：无扩展名顶层文件 / 任意字体二进制会 400（保留 LICENSE.txt；主题靠系统字体回退）
@@ -80,7 +82,8 @@ find "$DEST" \( -name '*.woff2' -o -name '*.woff' -o -name '*.otf' -o -name '*.t
 
 # 维护者工具不进 ClawHub / SkillHub 包
 for p in scripts/pack.sh scripts/pack-skill-zip.sh scripts/bump_version.py \
-  scripts/unlock.sh scripts/shoot_previews.sh scripts/shoot_formats.sh \
+  scripts/unlock.sh scripts/unlock-windows.ps1 \
+  scripts/shoot_previews.sh scripts/shoot_formats.sh \
   scripts/sync_preview.py; do
   rm -f "$DEST/$p"
 done
@@ -91,13 +94,16 @@ done
 [ -f "$DEST/theme/hekouwang.css" ] || { bad "包内缺免费 V2 theme/hekouwang.css"; exit 1; }
 [ -f "$DEST/theme/hekouwang-dark.css" ] || { bad "包内缺 theme/hekouwang-dark.css"; exit 1; }
 [ ! -e "$DEST/theme/hekouwang-v1.css" ] || { bad "Lite 包不得含付费 CSS"; exit 1; }
+[ ! -e "$DEST/scripts/craft_paid.py" ] || { bad "Lite 包不得含 scripts/craft_paid.py"; exit 1; }
+[ ! -e "$DEST/scripts/palettes.paid.json" ] || { bad "Lite 包不得含 scripts/palettes.paid.json"; exit 1; }
+[ ! -e "$DEST/LICENSE-PRO.txt" ] || { bad "Lite 包不得含 LICENSE-PRO.txt"; exit 1; }
 [ ! -e "$DEST/LICENSE" ] || { bad "包内不得含无扩展名 LICENSE（SkillHub 拒收）"; exit 1; }
 [ ! -e "$DEST/VERSION" ] || { bad "包内不得含无扩展名 VERSION（SkillHub 拒收）"; exit 1; }
 [ ! -e "$DEST/docs/fonts" ] || { bad "包内不得含 docs/fonts/（SkillHub 拒收字体）"; exit 1; }
 [ ! -e "$DEST/materials" ] || { bad "包内不得含 materials/"; exit 1; }
 [ ! -e "$DEST/edition" ] || { bad "包内不得含 edition/"; exit 1; }
 [ ! -e "$DEST/listing-skillpay.md" ] || { bad "包内不得含 listing-skillpay.md"; exit 1; }
-ok "舞台树就绪（已剔 materials/edition/listing/SkillHub 拒收项/维护者脚本）"
+ok "舞台树就绪（已剔 materials/edition/listing/Pro 源/SkillHub 拒收项/维护者脚本）"
 
 mkdir -p "$DIST_DIR"
 # 只保留当前版目录下的 zip；不清空同目录其他当前版产物（paid 可共存）
@@ -108,7 +114,7 @@ rm -f "$OUT"
 )
 
 python3 - "$OUT" "$TOP" <<'PY'
-import sys, zipfile
+import re, sys, zipfile
 out, top = sys.argv[1], sys.argv[2]
 need = [f"{top}/SKILL.md", f"{top}/_meta.json", f"{top}/references/tokens.md"]
 forbid_substr = (
@@ -133,9 +139,17 @@ if missing:
     print("MISSING:", *missing, sep="\n  ")
     sys.exit(1)
 leaked = [n for n in names if any(s in n for s in forbid_substr)]
+# Pro 源文件名（即使路径不在 edition/）
+forbid_basenames = {
+    "craft_paid.py",
+    "palettes.paid.json",
+    "LICENSE-PRO.txt",
+    "LICENSE-PRO.md",
+}
 # SkillHub 拒收：顶层无扩展名 LICENSE/VERSION；任意字体二进制
 bad_ext = []
 oversized = []
+pro_files = []
 for n in names:
     if n.endswith("/"):
         continue
@@ -144,11 +158,14 @@ for n in names:
         oversized.append(f"{n} ({info.file_size})")
     rel = n[len(top) + 1 :] if n.startswith(top + "/") else n
     base = rel.split("/")[-1]
+    if base in forbid_basenames or re.search(r"hekouwang-v\d", base) or "v2-pro" in base:
+        if base.endswith(".css") or base in forbid_basenames:
+            pro_files.append(n)
     if rel in ("LICENSE", "VERSION") or base.endswith((".woff2", ".woff", ".otf", ".ttf")):
         bad_ext.append(n)
-if leaked or bad_ext or oversized:
+if leaked or bad_ext or oversized or pro_files:
     print("LEAKED / SkillHub-reject / oversized:")
-    for n in (leaked + bad_ext + oversized)[:40]:
+    for n in (leaked + bad_ext + oversized + pro_files)[:40]:
         print(" ", n)
     sys.exit(1)
 if sum(1 for n in names if not n.endswith("/")) > 80:

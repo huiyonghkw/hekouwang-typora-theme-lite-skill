@@ -2,11 +2,17 @@
 
 ## Unreleased
 
+- **fix · Lite 泄漏门禁：** `pack-skill-zip` / `.gitignore` / CI 拦截误落入公开树的 `craft_paid.py`、`palettes.paid.json`、`LICENSE-PRO.txt`；忽略非 Inter 目录的 `.woff2`。
+- **fix · 安装：** `install.sh` / `install-windows.ps1` 仅凭付费 CSS 即可 auto 装齐（SkillPay 解压树无 `edition/` 也能装）；字体安装只计二进制，Lite 渠道包无 Inter 时明确警告。
+- **feat · Windows unlock：** 新增 `unlock-windows.ps1`，官网 `#unlock` 与 UPGRADE 补齐 Windows 路径。
+- **fix · 构建断言：** 加宽 48rem 硬顶检测；新增嵌套 `:has()` 检测。
+- **docs：** `RELEASE.md` 渠道路径改为 `dist/clawhub|skillpay/`；修 `#compare-shots` 死锚、`STRUCTURE` 幽灵 `skillpay.md`、live 页表格旧文案、SKILL 双态构建说明。
+
 ## 2.0.4 — 2026-11-24
 
 - **fix · 宽屏表格：** 取消 1–3 列 `48rem` 硬顶；按内容变宽、最多到阅读列，触顶后 figure 局部横向滚动；首列 `min-width` + 紧凑表首列 `nowrap`。
 - **tokens：** `layout.table_compact_max_cols` / `table_wide_min_cols` 驱动选择器；新增可选 `_presets.read`（更窄散文阅读列，默认不构建）。
-- **安装：** `install.sh` / `install-windows.ps1` 在本机有 `edition/` + 付费 CSS 时顺带装 V1–V6（`--paid` / `--free-only`）。
+- **安装：** `install.sh` / `install-windows.ps1` 在本机有付费 CSS 时顺带装 V1–V6（`--paid` / `--free-only`）。
 - **门禁：** 构建断言禁止表格 `48rem` 硬顶；`verify_layout` 覆盖 dense 两列表；`sync_preview --check` 继续守 docs/live。
 - **渠道：** SkillPay 专业包 2.0.4 **已审核通过并发布在售**；SkillHub Lite 2.0.4 **已审核通过**（[详情页](https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-typora-theme-lite-skill)）；ClawHub Lite 2.0.4 **已审核通过**（[详情页](https://clawhub.ai/huiyonghkw/skills/hekouwang-typora-theme-lite-skill)）。
 

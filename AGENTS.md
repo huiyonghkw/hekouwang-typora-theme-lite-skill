@@ -51,7 +51,8 @@
 | `scripts/verify_render.py` | 字体真实加载、fallback 基准、CSS 变量与 Windows 字体栈探针 |
 | `scripts/sample_colors.py` | 从参照截图采样颜色、反解透明叠加色 |
 | `scripts/sync_preview.py` | 将免费 CSS 与 Inter 字体同步到 `docs/live/theme/`；`--check` 是 CI 门禁 |
-| `scripts/install.sh` / `install-windows.ps1` | 安装免费主题；本机具备 Pro 时可同时安装付费主题 |
+| `scripts/install.sh` / `install-windows.ps1` | 安装免费主题；检测到付费 CSS（含 SkillPay 解压树）时顺带装 V1–V6 |
+| `scripts/unlock.sh` / `unlock-windows.ps1` | 从付费 zip 安装 V1–V6；开发树可同步回 `edition/`（macOS unlock） |
 | `scripts/unlock.sh` | 校验并安装付费 zip；在开发树中还会把 Pro 文件同步回 `edition/` |
 | `scripts/pack.sh` / `pack-skill-zip.sh` | 分别制作 Pro SkillPay 包与 Lite ClawHub/SkillHub 包，并检查缺失、泄漏和平台拒收项 |
 | `scripts/bump_version.py` | 同步并检查 Lite/Pro 版本点 |
@@ -187,8 +188,9 @@ python3 scripts/verify_render.py --css theme/hekouwang.css \
 1. `python3 scripts/build.py --tier free`（含真源边界、CSS 断言和对比度审计）。
 2. `python3 scripts/sync_preview.py --check`。
 3. `python3 scripts/test_contrast_check.py`。
-4. `git diff --quiet -- theme/`，防止生成逻辑变化后漏提交免费产物。
-5. 始终生成并上传 `contrast-report.json`；该报告步骤使用 `|| true`，不是额外失败门禁。
+4. 检查公开树未出现 `scripts/craft_paid.py`、`scripts/palettes.paid.json`、`LICENSE-PRO.txt`。
+5. `git diff --quiet -- theme/`，防止生成逻辑变化后漏提交免费产物。
+6. 始终生成并上传 `contrast-report.json`；该报告步骤使用 `|| true`，不是额外失败门禁。
 
 CI 没有运行浏览器布局/PDF 探针、版本一致性检查或 Typora 真机验收，不要在交付说明中把这些写成已由 CI 覆盖。
 
@@ -221,7 +223,7 @@ python3 scripts/sync_preview.py
 
 ## 安全、授权与仓库边界
 
-- **Pro 不得进入公开 Lite：** 不把 `edition/`、付费色板、付费工艺或付费 CSS 提交/推送到 `origin`，也不要给 `edition/`、`roadmap/` 添加公开远程。
+- **Pro 不得进入公开 Lite：** 不把 `edition/`、付费色板、付费工艺或付费 CSS 提交/推送到 `origin`，也不要给 `edition/`、`roadmap/` 添加公开远程。Pro 源若误落到 `scripts/craft_paid.py`、`scripts/palettes.paid.json` 或根 `LICENSE-PRO.txt`，`.gitignore` / Lite 验包 / CI 应拦住。
 - **包内容不是简单全量复制：** 两个打包脚本使用白名单/排除规则并做泄漏检查。Lite 包会剔除 Pro、`materials/`、`roadmap/`、`dist/`、维护脚本，以及 SkillHub 拒收的无扩展名 `LICENSE`/`VERSION` 和字体二进制；不要误删这些渠道约束。
 - **字体授权：** Anthropic Sans/Serif/Mono 是专有字体，不入库、不随包分发。`fonts-local/` 和通配 TTF 已被忽略；Inter 位于 `theme/hekouwang/fonts/`，按 SIL OFL 1.1 分发并保留 `OFL.txt`。
 - `install.sh --use-local-anthropic` 仅把用户本机已有字体复制到其主题目录，默认关闭；不要用它向仓库或交付包补充专有字体。

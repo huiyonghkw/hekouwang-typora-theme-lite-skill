@@ -43,7 +43,7 @@ hekouwang-typora-theme-skill/   # 本机开发家；origin = 公开 Lite
 ├── RELEASE.md · STRUCTURE.md · .clawhubignore
 ├── VERSION                     = edition/VERSION
 ├── edition/                    本地仓：Pro 增量（无公开远程）
-├── roadmap/                    本地仓：升级与作战地图（含 evidence/ 发版回执）
+├── roadmap/                    本地仓：升级与作战地图（过程回执不落盘，见 RELEASE.md）
 ├── services/README.md          本期无按次服务（C1）
 ├── dist/skillpay/             不版控；Pro zip（SkillPay）
 └── dist/clawhub/              不版控；Lite zip（ClawHub）
@@ -79,7 +79,7 @@ hekouwang-typora-theme-skill/   # 本机开发家；origin = 公开 Lite
 | `python3 scripts/build.py --tier free\|paid` | 构建 CSS |
 | `./scripts/pack.sh` | Pro → `dist/skillpay/…-skill-…-paid.zip` |
 | `./scripts/pack-skill-zip.sh` | Lite → `dist/clawhub/…-lite-skill-….zip`（含免费 V2 CSS；剔 SkillHub 拒收项） |
-| `./scripts/unlock.sh <zip>` | 装付费包；开发树可同步回 `edition/` |
+| `./scripts/unlock.sh <zip>` / `.\scripts\unlock-windows.ps1 <zip>` | 装付费包；macOS unlock 在开发树可同步回 `edition/` |
 
 对外 URL 真源：`scripts/links.sh`（必须指向 `*-lite-skill` Pages）。
 
@@ -92,7 +92,7 @@ hekouwang-typora-theme-skill/   # 本机开发家；origin = 公开 Lite
 | 版本与构建 | `bump_version.py --check`、`build.py --tier free\|paid`、`pack.sh`、`pack-skill-zip.sh` |
 | 视觉与安装 | `verify_layout.py --all`、真机截图、macOS / Windows 安装与重启验证 |
 | 公开交付 | `docs/`、公开 `origin/main`、ClawHub latest 与文件清单回读 |
-| SkillPay 文案 | `listing-skillpay.md` 与当版 `dist/skillpay/skillpay.md` 逐字一致；版本日志必须保留完整商品描述，上传 ZIP 后从该文件重贴 |
+| SkillPay 文案 | 上传前对账根目录 `listing-skillpay.md` ↔ 平台商品描述 ↔ 官网价；版本日志保留完整商品描述，上传 ZIP 后从该文件重贴 |
 
 **尚未覆盖**：最终包 Markdown 链接与锚点、双构建 zip 哈希一致、公开外链 HTTP 校验、完整宿主 Agent 行为验收。上述项目前不记 PASS；后续按 `skill-delivery-quality.md` 最小增量补齐，不重写现有构建链。
 

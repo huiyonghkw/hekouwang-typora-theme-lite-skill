@@ -60,7 +60,7 @@ Paid V2 Pro is a walnut and bronze editorial design with warm paper, double-line
 
 ### All six paid themes
 
-These are **Typora screenshots on macOS using the latest 2.0.1 CSS**. Open an image for the full-size view. You can also [compare all light/dark pairs on the live site](https://huiyonghkw.github.io/hekouwang-typora-theme-lite-skill/#compare-shots).
+These are **Typora screenshots on macOS using the latest 2.0.1 CSS**. Open an image for the full-size view. You can also [compare all light/dark pairs on the live site](https://huiyonghkw.github.io/hekouwang-typora-theme-lite-skill/#preview).
 
 | Paid theme | Light | Dark |
 |---|---|---|

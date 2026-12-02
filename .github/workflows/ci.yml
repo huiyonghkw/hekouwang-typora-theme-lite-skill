@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: 构建全部主题（含真源边界检查与对比度审计）
+      - name: 构建免费主题（含真源边界检查与对比度审计）
         run: python3 scripts/build.py --tier free
 
       - name: 在线体验页资源与 theme/ 一致
@@ -26,6 +26,27 @@ jobs:
 
       - name: 对比度单测
         run: python3 scripts/test_contrast_check.py
+
+      - name: Pro 源不得落入公开 Lite 树
+        # craft / paid palette / LICENSE-PRO 真源只在 edition/；误拷到 scripts/ 或根目录会进 origin。
+        run: |
+          leaked=0
+          for f in scripts/craft_paid.py scripts/palettes.paid.json LICENSE-PRO.txt; do
+            if [ -e "$f" ]; then
+              echo "❌ 公开树出现 Pro 源：$f（应只在 edition/）"
+              leaked=1
+            fi
+          done
+          tracked="$(git ls-files scripts/craft_paid.py scripts/palettes.paid.json LICENSE-PRO.txt)"
+          if [ -n "$tracked" ]; then
+            echo "❌ 上述 Pro 源已被 git 跟踪："
+            printf '%s\n' "$tracked"
+            leaked=1
+          fi
+          if [ "$leaked" -ne 0 ]; then
+            exit 1
+          fi
+          echo "✅ 无 Pro 源落入公开 Lite 树"
 
       - name: 产物字节级回归
         # 重构生成逻辑后，已定稿变体的输出必须字节级不变。

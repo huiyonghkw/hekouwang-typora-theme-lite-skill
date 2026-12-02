@@ -4,9 +4,11 @@
 #
 # 两种用法：
 #   1) 公开仓里（推荐）：
-#        ./scripts/unlock.sh ~/Downloads/hekouwang-typora-theme-skill-2.0.3-paid.zip
+#        ./scripts/unlock.sh ~/Downloads/hekouwang-typora-theme-skill-2.0.4-paid.zip
 #   2) 付费 zip 解压后自带同款脚本：
 #        ./unlock.sh
+#
+# Windows 请用：.\scripts\unlock-windows.ps1 包.zip（或包内 .\unlock-windows.ps1）
 #
 # 不回连服务器、不搞解锁码。校验 zip 完整性后，把 V1/V2 Pro/V3–V6 浅深 CSS
 # 拷进 Typora 主题目录。免费 V2 请先用 ./scripts/install.sh。

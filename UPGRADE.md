@@ -1,13 +1,13 @@
 # 升级说明
 
 当前专业版包名：`hekouwang-typora-theme-skill-<version>-paid.zip`（SkillPay 履约）。  
-购买：[SkillPay · ¥9.9](https://skillpay.alipay.com/shelf/product?productId=P0806000213890180&merchantCode=huiyonghkw) · [返回主题首页](README.md) · [预览](https://huiyonghkw.github.io/hekouwang-typora-theme-lite-skill/#compare-shots)
+购买：[SkillPay · ¥9.9](https://skillpay.alipay.com/shelf/product?productId=P0806000213890180&merchantCode=huiyonghkw) · [返回主题首页](README.md) · [预览](https://huiyonghkw.github.io/hekouwang-typora-theme-lite-skill/#preview)
 
 ## 2.0.3 · SkillPay 上架与仓名对齐（2026-11-20）
 
 - 公开仓迁至 `hekouwang-typora-theme-lite-skill`；专业版走 SkillPay 买断。
 - 付费 zip 文件名改为 `…-skill-<version>-paid.zip`（不再用 `…-theme-pack-…`）。
-- 装付费：`./scripts/unlock.sh ~/Downloads/hekouwang-typora-theme-skill-2.0.3-paid.zip`，然后 Cmd+Q 重开 Typora。
+- 装付费：`./scripts/unlock.sh ~/Downloads/hekouwang-typora-theme-skill-2.0.4-paid.zip`，然后 Cmd+Q 重开 Typora。
 
 ## 2.0.2 · 修「折叠侧栏后整页发白」（2026-10-21）
 
@@ -77,7 +77,7 @@ git pull
 ./scripts/install.sh
 ```
 
-首次安装可参照 [README 的完整步骤](README.md#安装两分钟开始)。免费主题菜单仍为 **Hekouwang** 与 **Hekouwang Dark**。
+首次安装可参照 [README 的完整步骤](README.md#安装约两分钟)。免费主题菜单仍为 **Hekouwang** 与 **Hekouwang Dark**。
 
 ### 免费 V2 · Windows
 
@@ -92,18 +92,23 @@ git pull
 
 ### 付费包 · macOS
 
-取得 **1.3.1** 新包后，先更新免费 V2 与随包字体，再安装付费 CSS：
+取得当前在售付费包（现为 **2.0.4**）后，先更新免费 V2 与随包字体，再安装付费 CSS：
 
 ```bash
 ./scripts/install.sh
-./scripts/unlock.sh ~/Downloads/hekouwang-typora-theme-skill-2.0.3-paid.zip
+./scripts/unlock.sh ~/Downloads/hekouwang-typora-theme-skill-2.0.4-paid.zip
 ```
 
-也可以解压付费包，在包内执行 `./unlock.sh`。安装器会检查 zip 完整性和 12 份付费 CSS，并直接覆盖同名旧文件。菜单名与 1.2.0 相同。购买、交付与图文安装说明见 [体验站](https://huiyonghkw.github.io/hekouwang-typora-theme-lite-skill/#unlock)。
+也可以解压付费包，在包内执行 `./unlock.sh`（或 `./scripts/install.sh`，检测到付费 CSS 会一并安装）。安装器会检查 zip 完整性和 12 份付费 CSS，并直接覆盖同名旧文件。购买、交付与图文安装说明见 [体验站](https://huiyonghkw.github.io/hekouwang-typora-theme-lite-skill/#unlock)。
 
 ### 付费包 · Windows
 
-先运行免费版 Windows 安装器，随后解压 1.3.1 付费包，将包内 `theme/` 的 12 个 `hekouwang-v*.css` 复制到 Typora 的主题目录。安装器不再自动备份；`unlock.sh` 是 macOS 安装脚本，不用于 PowerShell。
+```powershell
+.\scripts\install-windows.ps1
+.\scripts\unlock-windows.ps1 ~\Downloads\hekouwang-typora-theme-skill-2.0.4-paid.zip
+```
+
+也可解压付费包后在包根执行 `.\unlock-windows.ps1`，或 `.\scripts\install-windows.ps1`（包内已有付费 CSS 时会自动装齐）。安装器不再自动备份。
 
 **安装后要完全退出 Typora，再重新打开。** 只在菜单里切换主题不会重新加载已修改的 CSS。macOS 使用 `Cmd+Q`；Windows 从菜单退出应用。
 

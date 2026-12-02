@@ -2,6 +2,15 @@
 theme/hekouwang/fonts-local/
 *.ttf
 !theme/hekouwang/fonts/*.ttf
+*.woff2
+!theme/hekouwang/fonts/*.woff2
+*.woff
+!theme/hekouwang/fonts/*.woff
+
+# Pro 源真源在 edition/；误落到公开树时不得入库
+scripts/craft_paid.py
+scripts/palettes.paid.json
+LICENSE-PRO.txt
 
 .DS_Store
 __pycache__/

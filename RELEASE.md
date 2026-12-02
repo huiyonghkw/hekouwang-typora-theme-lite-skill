@@ -19,9 +19,9 @@
 | 渠道 | 产品 | 包 / 源 | 价格 / 说明 | 线上状态 |
 |---|---|---|---|---|
 | GitHub / Pages | 免费版 | `origin` → `*-lite-skill`；Pages = **`docs/`** | MIT | 已上线 |
-| ClawHub | 免费版 | `./scripts/pack-skill-zip.sh` → `dist/<v>/…-lite-skill-….zip` | 免费 | **2.0.4 已审过** [详情页](https://clawhub.ai/huiyonghkw/skills/hekouwang-typora-theme-lite-skill) |
+| ClawHub | 免费版 | `./scripts/pack-skill-zip.sh` → `dist/clawhub/…-lite-skill-….zip` | 免费 | **2.0.4 已审过** [详情页](https://clawhub.ai/huiyonghkw/skills/hekouwang-typora-theme-lite-skill) |
 | 腾讯 SkillHub（社区） | 免费版 | 同上 Lite zip | 免费 | **2.0.4 已审过** [详情页](https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-typora-theme-lite-skill) |
-| 支付宝 SkillPay | 专业版 | `listing-skillpay.md` → `./scripts/pack.sh` → `dist/<v>/…-paid.zip` | **¥9.9 买断** | **2.0.4 已审过发布** |
+| 支付宝 SkillPay | 专业版 | `listing-skillpay.md` → `./scripts/pack.sh` → `dist/skillpay/…-paid.zip` | **¥9.9 买断** | **2.0.4 已审过发布** |
 | SkillHub 按次 | — | — | — | **不做**（C1） |
 
 SkillPay 商品深链（真源亦见 `scripts/links.sh` → `HKW_URL_SKILLPAY`）：  
