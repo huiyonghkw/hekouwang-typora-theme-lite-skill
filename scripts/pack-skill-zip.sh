@@ -82,6 +82,7 @@ find "$DEST" \( -name '*.woff2' -o -name '*.woff' -o -name '*.otf' -o -name '*.t
 
 # 维护者工具不进 ClawHub / SkillHub 包
 for p in scripts/pack.sh scripts/pack-skill-zip.sh scripts/bump_version.py \
+  scripts/sync_dist_materials.py \
   scripts/unlock.sh scripts/unlock-windows.ps1 \
   scripts/shoot_previews.sh scripts/shoot_formats.sh \
   scripts/sync_preview.py; do
@@ -106,7 +107,7 @@ done
 ok "舞台树就绪（已剔 materials/edition/listing/Pro 源/SkillHub 拒收项/维护者脚本）"
 
 mkdir -p "$DIST_DIR"
-# 只保留当前版目录下的 zip；不清空同目录其他当前版产物（paid 可共存）
+# 同渠道旧 zip 由 sync_dist_materials 按单包策略清理；不碰 skillpay/
 rm -f "$OUT"
 (
   cd "$STAGE"
@@ -182,4 +183,10 @@ print(len(names), "entries; required ok; no leaks")
 PY
 
 ok "验包通过 → $OUT"
+
+python3 "$ROOT/scripts/sync_dist_materials.py" \
+  --version "$VER" \
+  --clawhub-zip "$OUT"
+ok "已同步 dist/README.md（ClawHub 单包清理）"
+
 printf "  大小：%s\n" "$(du -h "$OUT" | cut -f1 | tr -d ' ')"

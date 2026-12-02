@@ -54,7 +54,8 @@
 | `scripts/install.sh` / `install-windows.ps1` | 安装免费主题；检测到付费 CSS（含 SkillPay 解压树）时顺带装 V1–V6 |
 | `scripts/unlock.sh` / `unlock-windows.ps1` | 从付费 zip 安装 V1–V6；开发树可同步回 `edition/`（macOS unlock） |
 | `scripts/unlock.sh` | 校验并安装付费 zip；在开发树中还会把 Pro 文件同步回 `edition/` |
-| `scripts/pack.sh` / `pack-skill-zip.sh` | 分别制作 Pro SkillPay 包与 Lite ClawHub/SkillHub 包，并检查缺失、泄漏和平台拒收项 |
+| `scripts/pack.sh` / `pack-skill-zip.sh` | 分别制作 Pro SkillPay 包与 Lite ClawHub/SkillHub 包；验漏；写 `skillpay.md` / `dist/README.md`；单包清理 |
+| `scripts/sync_dist_materials.py` | 渠道材料同步（由 pack 调用；也可单独跑） |
 | `scripts/bump_version.py` | 同步并检查 Lite/Pro 版本点 |
 | `scripts/shoot_*.sh` | 从 Typora 应用窗口重拍官网预览和格式截图 |
 | `theme/` | 生成 CSS 与随包 Inter latin 字体；不要手改 CSS |
@@ -211,14 +212,15 @@ python3 scripts/bump_version.py --check
 python3 scripts/build.py --tier free
 python3 scripts/build.py --tier paid       # 仅完整开发树
 python3 scripts/sync_preview.py
-./scripts/pack.sh                          # dist/skillpay/*-paid.zip
-./scripts/pack-skill-zip.sh                # dist/clawhub/*-lite-skill-*.zip
+./scripts/pack-skill-zip.sh                # dist/clawhub/*-lite-skill-*.zip + 刷 dist/README.md
+./scripts/pack.sh                          # dist/skillpay/*-paid.zip + skillpay.md + 单包清理
 ```
 
 - `origin` 是公开 Lite 仓库，日常公开内容只推 `origin`；`paid` 是可选的私有专业版备份远程。
 - GitHub Pages 直接发布 `docs/`，没有单独的前端构建或自动部署脚本。
 - Lite zip 同时用于 ClawHub 与 SkillHub 社区；Pro zip 手动上传 SkillPay。发布状态与渠道顺序以 `RELEASE.md` 为准。
-- SkillPay 上架时还要核对 `listing-skillpay.md`、商品描述和官网价格；脚本化外部链接统一来自 `scripts/links.sh`，渠道变更还需同步 `docs/`。
+- SkillPay：先改 `listing-skillpay.md`，打包后核对当版 `dist/skillpay/skillpay.md` 与 listing 主描述逐字一致；上传 ZIP 后从该文件重贴，不能只留 listing 指针。官网价与 `scripts/links.sh` 深链一并核对。
+- 渠道轴单包：每个 `dist/<channel>/` 只留当前最新 zip + 当版材料；OpenCoder / 按次本期不做，不虚构启用。
 - 不要擅自执行 push、上传商品或发布平台包；这些是对外操作。
 
 ## 安全、授权与仓库边界

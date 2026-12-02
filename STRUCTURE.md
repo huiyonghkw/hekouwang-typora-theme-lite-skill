@@ -3,10 +3,10 @@
 > 组织标准（目录）：`~/.user-agents/standards/huiyonghkw/skills/skill-structure.md`  
 > 付费化口径：`~/.user-agents/standards/huiyonghkw/skills/skill-monetize.md`  
 > 迁移执行手册：`~/.user-agents/standards/huiyonghkw/skills/skill-monetize-playbook.md`  
-> 最终产物与公开交付：`~/.user-agents/standards/huiyonghkw/skills/skill-delivery-quality.md`
+> 最终产物与公开交付：`~/.user-agents/standards/huiyonghkw/skills/skill-delivery-quality.md`  
 > 本文件只写本仓特例与成熟度档位。渠道 × 版本见 [`RELEASE.md`](RELEASE.md)。  
-> 公开面策略：**A. Lite 引流**。版本同号：根 `VERSION` ↔ `edition/VERSION` ↔ `SKILL.md` / `_meta.json` / `edition/meta.paid.json`（`bump_version.py --check`）。  
-> 更新：2026-11-20（对齐 terminal/writer；废止 `plans/`；链接真源 = lite）
+> 公开面策略：**A. Lite 引流**（monetize 第 2.1 节）。版本同号：根 `VERSION` ↔ `edition/VERSION` ↔ `SKILL.md` / `_meta.json` / `edition/meta.paid.json`（`bump_version.py --check`）。  
+> 更新：2026-12-02（对齐 structure / monetize / delivery-quality 当日增补：渠道轴单包、`skillpay.md`、OpenCoder 可选未启用）
 
 ---
 
@@ -14,9 +14,11 @@
 
 | 档 | 本仓状态 |
 |---|---|
-| **现况** | **L3** + 付费化：**SkillPay 商品已过审上架**；主仓 = Lite；Pro ∈ `edition/`；白名单 Pro 包；Lite ClawHub/SkillHub；bump；`dist/<channel>/`；日常 `git push origin`；Pages = `docs/` |
+| **现况** | **L3** + 付费化：**SkillPay 商品已过审上架**；主仓 = Lite；Pro ∈ `edition/`；白名单 Pro 包；Lite ClawHub/SkillHub；bump；**渠道轴** `dist/<channel>/`（单包 + 当版材料）；日常 `git push origin`；Pages = `docs/` |
 | **商品深链** | `scripts/links.sh` → `HKW_URL_SKILLPAY`（P0806000213890180） |
-| **E1 留证** | 商品门已过；订单/安装留证可按需补 对话回执中的订单号（playbook 模板字段，不落盘） |
+| **E1 留证** | 商品门已过；订单/安装留证随对话回执返回（playbook；不落盘） |
+| **OpenCoder** | **本期不做**（可选渠道；不建 `dist/opencoder/`，不为对齐而复制 terminal/writer 净化链） |
+| **按次** | **本期不做**（C1；保留 `services/README.md` 占位） |
 
 ---
 
@@ -24,7 +26,7 @@
 
 | 版本 | 命名 | 交付 |
 |---|---|---|
-| 专业版 | `hekouwang-typora-theme-skill` | `dist/skillpay/…-paid.zip` / SkillPay |
+| 专业版 | `hekouwang-typora-theme-skill` | `dist/skillpay/…-paid.zip` + `skillpay.md` / SkillPay |
 | 免费版 | `hekouwang-typora-theme-lite-skill` | GitHub + Pages + ClawHub + SkillHub 社区 |
 
 根 `SKILL.md` = Lite（MIT）；`edition/SKILL.paid-section.md` = Pro 增补（`pack.sh` 拼接）。
@@ -38,15 +40,17 @@ hekouwang-typora-theme-skill/   # 本机开发家；origin = 公开 Lite
 ├── SKILL.md · _meta.json       Lite（name: *-lite-skill）
 ├── scripts/ · references/ · theme/ · demo/
 ├── docs/                       GitHub Pages（含付费档预览图，引流用，非 Pro 源码）
-├── listing-skillpay.md         货架文案（入库）
-├── materials/                  本地运营物料（不入库，见 .gitignore）
-├── RELEASE.md · STRUCTURE.md · .clawhubignore
-├── VERSION                     = edition/VERSION
+├── listing-skillpay.md         货架文案真源（入库；不进安装包）
+├── materials/                  本机运营物料（本仓特例：gitignore，不入库）
+├── RELEASE.md · STRUCTURE.md · AGENTS.md · .clawhubignore
+├── VERSION                     = edition/VERSION（镜像；真源 edition/VERSION）
 ├── edition/                    本地仓：Pro 增量（无公开远程）
-├── roadmap/                    本地仓：升级与作战地图（过程回执不落盘，见 RELEASE.md）
+├── roadmap/                    本地仓：升级与作战地图（规划平铺根目录；不留过程凭证）
 ├── services/README.md          本期无按次服务（C1）
-├── dist/skillpay/             不版控；Pro zip（SkillPay）
-└── dist/clawhub/              不版控；Lite zip（ClawHub）
+└── dist/                       不版控；渠道轴（见下）
+    ├── README.md               渠道索引（打包脚本生成）
+    ├── skillpay/               Pro zip + skillpay.md
+    └── clawhub/                Lite zip（ClawHub / SkillHub 社区同包）
 ```
 
 ```text
@@ -54,9 +58,11 @@ hekouwang-typora-theme-skill/   # 本机开发家；origin = 公开 Lite
 免费版/公开 =  主仓本身（git push origin → *-lite-skill；Pages = docs/）
 ```
 
+本仓按组织标准第 8.2 节采用默认**渠道轴**：产物写在根 `dist/<channel>/`；每个「渠道 × 产品 × 版本线」只保留一个最新 ZIP 与当版填写材料，新包验收后删除同目录旧 ZIP。版本真源仍是 `edition/VERSION`，不由目录名承载。整个 `dist/` 不进 git、不放进 `edition/`。
+
 **不再使用 `public/` worktree。**  
 **不另开本机旁路目录 `hekouwang-typora-theme-lite-skill/`。**  
-**禁止再建 `plans/`（已更名为 `roadmap/`）。**
+**禁止再建 `plans/`（已更名为 `roadmap/`；roadmap 下不建子目录）。**
 
 ---
 
@@ -77,8 +83,9 @@ hekouwang-typora-theme-skill/   # 本机开发家；origin = 公开 Lite
 |---|---|
 | `python3 scripts/bump_version.py --check` | 双产物同号门 |
 | `python3 scripts/build.py --tier free\|paid` | 构建 CSS |
-| `./scripts/pack.sh` | Pro → `dist/skillpay/…-skill-…-paid.zip` |
-| `./scripts/pack-skill-zip.sh` | Lite → `dist/clawhub/…-lite-skill-….zip`（含免费 V2 CSS；剔 SkillHub 拒收项） |
+| `./scripts/pack.sh` | Pro → `dist/skillpay/…-paid.zip` + 生成 `skillpay.md`；刷新 `dist/README.md` |
+| `./scripts/pack-skill-zip.sh` | Lite → `dist/clawhub/…-lite-skill-….zip`（剔 SkillHub 拒收项）；刷新索引 |
+| `python3 scripts/sync_dist_materials.py` | 单包清理 / 写 skillpay.md / 写渠道索引（由上述 pack 调用） |
 | `./scripts/unlock.sh <zip>` / `.\scripts\unlock-windows.ps1 <zip>` | 装付费包；macOS unlock 在开发树可同步回 `edition/` |
 
 对外 URL 真源：`scripts/links.sh`（必须指向 `*-lite-skill` Pages）。
@@ -91,10 +98,10 @@ hekouwang-typora-theme-skill/   # 本机开发家；origin = 公开 Lite
 |---|---|
 | 版本与构建 | `bump_version.py --check`、`build.py --tier free\|paid`、`pack.sh`、`pack-skill-zip.sh` |
 | 视觉与安装 | `verify_layout.py --all`、真机截图、macOS / Windows 安装与重启验证 |
-| 公开交付 | `docs/`、公开 `origin/main`、ClawHub latest 与文件清单回读 |
-| SkillPay 文案 | 上传前对账根目录 `listing-skillpay.md` ↔ 平台商品描述 ↔ 官网价；版本日志保留完整商品描述，上传 ZIP 后从该文件重贴 |
+| 公开交付 | `docs/`、公开 `origin/main`、ClawHub / SkillHub latest 与文件清单回读 |
+| SkillPay 文案 | `listing-skillpay.md` → 当版 `dist/skillpay/skillpay.md` 逐字一致；上传 ZIP 后从该文件重贴 |
 
-**尚未覆盖**：最终包 Markdown 链接与锚点、双构建 zip 哈希一致、公开外链 HTTP 校验、完整宿主 Agent 行为验收。上述项目前不记 PASS；后续按 `skill-delivery-quality.md` 最小增量补齐，不重写现有构建链。
+**尚未覆盖**（delivery-quality；项目前不记 PASS）：最终包 Markdown 链接与锚点扫描、双构建 zip 内容哈希一致门禁、公开外链 HTTP 校验、完整宿主 Agent 行为验收、确定性 zip 时间戳。后续按原生工具最小增量补齐，不重写现有构建链，也不照抄 writer/terminal 脚本名。
 
 ---
 
@@ -102,8 +109,10 @@ hekouwang-typora-theme-skill/   # 本机开发家；origin = 公开 Lite
 
 - 免费版与专业版同名  
 - 给 `edition/`、`roadmap/` 加公开远程  
-- 把「必选 `public/`」或「旁路 lite 工作树」或根目录 `plans/` 写回本仓流程  
+- 把「必选 `public/`」或「旁路 lite 工作树」或根目录 `plans/` / roadmap 子目录写回本仓流程  
 - `materials/` / listing 进 Skill/ClawHub 包  
-- `materials/` 提交进主仓 git（本机挂载，见 `.gitignore`）  
+- `materials/` 提交进主仓 git（本仓特例：本机挂载，见 `.gitignore`；与「可进 git」的组织默认不同，以本特例为准）  
 - 把 Pro 源 / 付费 CSS 提交进 `origin`（公开 Lite）  
 - Lite 包内出现无扩展名 `LICENSE`/`VERSION`、`docs/fonts/` 字体二进制（SkillHub 400）  
+- 在 `dist/` 堆积历史 ZIP，或用 `archive/` / 版本目录规避单包清理  
+- 把 OpenCoder / 按次写成已启用而未交付  

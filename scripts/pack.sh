@@ -270,7 +270,7 @@ EOF
 ok "README / 许可"
 
 mkdir -p "$DIST_DIR"
-# 渠道轴：不清理兄弟渠道目录（dist/clawhub 等）
+# 渠道轴：不清理兄弟渠道目录（dist/clawhub 等）；同渠道旧 zip 由 sync_dist_materials 单包清理
 rm -f "$OUT"
 (
   cd "$STAGE"
@@ -346,7 +346,13 @@ if f"{top}/LICENSE.txt" not in names:
 print(len(need), "required ok; no leaks; Pro SKILL/LICENSE ok")
 PY
 ok "验包通过 → $OUT"
+
+python3 "$SCRIPT_DIR/sync_dist_materials.py" \
+  --version "$PACK_VERSION" \
+  --skillpay-zip "$OUT"
+ok "已同步 dist/skillpay/skillpay.md 与 dist/README.md（单包清理）"
+
 printf "\n${g}SkillPay：上传/更新此 zip → dist/skillpay/${o}\n"
 printf "  商品页：%s\n" "$HKW_URL_SKILLPAY"
 printf "  大小：%s\n" "$(du -h "$OUT" | cut -f1 | tr -d ' ')"
-printf "  ${b}上传后必查：${o}商品名称「会勇禾口王 · Typora 主题工程」；描述清空后只贴 listing-skillpay.md\n"
+printf "  ${b}上传后必查：${o}商品名称「会勇禾口王 · Typora 主题工程」；描述清空后只贴 dist/skillpay/skillpay.md\n"

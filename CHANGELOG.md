@@ -6,7 +6,8 @@
 - **fix · 安装：** `install.sh` / `install-windows.ps1` 仅凭付费 CSS 即可 auto 装齐（SkillPay 解压树无 `edition/` 也能装）；字体安装只计二进制，Lite 渠道包无 Inter 时明确警告。
 - **feat · Windows unlock：** 新增 `unlock-windows.ps1`，官网 `#unlock` 与 UPGRADE 补齐 Windows 路径。
 - **fix · 构建断言：** 加宽 48rem 硬顶检测；新增嵌套 `:has()` 检测。
-- **docs：** `RELEASE.md` 渠道路径改为 `dist/clawhub|skillpay/`；修 `#compare-shots` 死锚、`STRUCTURE` 幽灵 `skillpay.md`、live 页表格旧文案、SKILL 双态构建说明。
+- **docs：** `RELEASE.md` 渠道路径改为 `dist/clawhub|skillpay/`；修 `#compare-shots` 死锚、live 页表格旧文案、SKILL 双态构建说明。
+- **chore · 对齐组织标准（2026-12-02）：** `pack.sh` 生成当版 `dist/skillpay/skillpay.md`；`sync_dist_materials.py` 做渠道轴单包清理与 `dist/README.md` 索引；STRUCTURE / RELEASE / AGENTS 标明 OpenCoder/按次本期不做与 delivery-quality 未覆盖项。
 
 ## 2.0.4 — 2026-11-24
 

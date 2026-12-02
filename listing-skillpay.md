@@ -75,8 +75,9 @@
 
 1. `bump_version.py --check`  
 2. 本文件 ↔ 平台名称/描述/价一致  
-3. `./scripts/pack.sh` → `dist/skillpay/*-paid.zip`  
-4. 上传后立刻：名称改回「会勇禾口王 · Typora 主题工程」；描述清空后只贴本文件正文  
-5. 版本更新日志：粘贴本文件「版本更新日志」段（≤200 字）  
+3. `./scripts/pack.sh` → `dist/skillpay/*-paid.zip` + 生成 `dist/skillpay/skillpay.md`  
+4. 上传后立刻：名称改回「会勇禾口王 · Typora 主题工程」；描述清空后**只贴** `dist/skillpay/skillpay.md`「商品描述（上传 ZIP 后重贴）」段（与本文件成稿逐字一致）  
+5. 版本更新日志：粘贴本文件或当版 `skillpay.md`「版本更新说明」段（≤200 字）  
 6. 补充材料：按上序粘贴 3 段文字 + 上传 `02-site-hero-*.jpg` → 提交审核  
 7. 核对在售文件名含版本号与价格  
+
